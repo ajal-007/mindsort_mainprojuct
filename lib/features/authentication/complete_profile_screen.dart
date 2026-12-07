@@ -71,13 +71,17 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen>
 
     _entranceController.forward();
 
-    usernameFocus.addListener(() {
-      setState(() => _isFocused = usernameFocus.hasFocus);
-    });
+    usernameFocus.addListener(_onFocusChange);
+  }
+
+  void _onFocusChange() {
+    if (!mounted) return;
+    setState(() => _isFocused = usernameFocus.hasFocus);
   }
 
   @override
   void dispose() {
+    usernameFocus.removeListener(_onFocusChange);
     usernameController.dispose();
     usernameFocus.dispose();
     _entranceController.dispose();
@@ -106,6 +110,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen>
       return;
     }
 
+    FocusScope.of(context).unfocus();
     setState(() => _isLoading = true);
 
     try {

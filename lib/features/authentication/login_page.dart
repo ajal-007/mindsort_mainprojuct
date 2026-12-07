@@ -269,6 +269,7 @@ class _LoginScreenState extends State<LoginScreen>
                                             return;
                                           }
                                           try {
+                                            FocusScope.of(context).unfocus();
                                             await authProvider.sendOtp(email);
                                             if (!context.mounted) return;
                                             Navigator.push(
@@ -327,6 +328,7 @@ class _LoginScreenState extends State<LoginScreen>
                                       ? null
                                       : () async {
                                           try {
+                                            FocusScope.of(context).unfocus();
                                             await authProvider.signInWithGoogle();
                                           } catch (e) {
                                             if (!context.mounted) return;
@@ -440,18 +442,22 @@ class _GlassTextFieldState extends State<_GlassTextField> {
   final FocusNode _focusNode = FocusNode();
   bool _isFocused = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _focusNode.addListener(() {
-      setState(() {
-        _isFocused = _focusNode.hasFocus;
-      });
+  void _onFocusChange() {
+    if (!mounted) return;
+    setState(() {
+      _isFocused = _focusNode.hasFocus;
     });
   }
 
   @override
+  void initState() {
+    super.initState();
+    _focusNode.addListener(_onFocusChange);
+  }
+
+  @override
   void dispose() {
+    _focusNode.removeListener(_onFocusChange);
     _focusNode.dispose();
     super.dispose();
   }

@@ -74,13 +74,17 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
 
     _entranceController.forward();
 
-    focusNode.addListener(() {
-      setState(() => _isFocused = focusNode.hasFocus);
-    });
+    focusNode.addListener(_onFocusChange);
+  }
+
+  void _onFocusChange() {
+    if (!mounted) return;
+    setState(() => _isFocused = focusNode.hasFocus);
   }
 
   @override
   void dispose() {
+    focusNode.removeListener(_onFocusChange);
     otpController.dispose();
     focusNode.dispose();
     _entranceController.dispose();
@@ -350,6 +354,7 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
                                           }
 
                                           try {
+                                            FocusScope.of(context).unfocus();
                                             final exists = await authProvider
                                                 .verifyOtp(
                                                   email: widget.email,

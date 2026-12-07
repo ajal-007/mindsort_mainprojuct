@@ -141,6 +141,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       child: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) {
+          if (_currentIndex != index) {
+            FocusScope.of(context).unfocus();
+          }
           setState(() {
             _currentIndex = index;
           });

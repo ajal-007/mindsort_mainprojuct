@@ -112,9 +112,9 @@ void initState() {
         borderRadius: AppRadius.r28,
         border: Border.all(color: AppColors.white.withOpacity(0.08)),
       ),
-      child: Row(
-        children: [
-          TweenAnimationBuilder<double>(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final ring = TweenAnimationBuilder<double>(
             tween: Tween<double>(begin: 0, end: dashboard.overallClarity),
             duration: AppDuration.insightEntrance,
             curve: Curves.easeOutCubic,
@@ -149,125 +149,148 @@ void initState() {
                 ],
               );
             },
-          ),
+          );
 
-          const SizedBox(width: AppSizes.xxxl),
+          final details = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                "Current Mental Stage",
+                style: AppTextStyles.insightClarityCardTitle,
+              ),
 
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  "Current Mental Stage",
-                  style: AppTextStyles.insightClarityCardTitle,
-                ),
+              const SizedBox(height: AppSizes.xs),
 
-                const SizedBox(height: AppSizes.xs),
+              Text(
+                dashboard.mentalStage,
+                style: AppTextStyles.insightMetricValue,
+              ),
 
-                Text(
-                  dashboard.mentalStage,
-                  style: AppTextStyles.insightMetricValue,
-                ),
+              const SizedBox(height: AppSizes.md),
 
-                const SizedBox(height: AppSizes.md),
-
-                if (aiProvider.isLoading)
-                  const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        AppColors.primaryAccent,
-                      ),
+              if (aiProvider.isLoading)
+                const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      AppColors.primaryAccent,
                     ),
                   ),
+                ),
 
-                if (!aiProvider.isLoading && aiProvider.insight != null)
-                  Text(
-                    aiProvider.insight!.summary,
-                    style: AppTextStyles.insightClarityCardDesc,
-                  ),
+              if (!aiProvider.isLoading && aiProvider.insight != null)
+                Text(
+                  aiProvider.insight!.summary,
+                  style: AppTextStyles.insightClarityCardDesc,
+                ),
 
-                if (!aiProvider.isLoading && aiProvider.error != null)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.warning_amber_rounded,
-                            color: AppColors.orangeAccent,
-                            size: 16,
-                          ),
-                          const SizedBox(width: AppSizes.xs),
-                          Expanded(
-                            child: Text(
-                              'AI Insight Unavailable',
-                              style: TextStyle(
-                                color: AppColors.orangeAccent,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSizes.xs),
-                      Text(
-                        aiProvider.error!.replaceFirst('Exception: ', ''),
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 12,
+              if (!aiProvider.isLoading && aiProvider.error != null)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.warning_amber_rounded,
+                          color: AppColors.orangeAccent,
+                          size: 16,
                         ),
-                      ),
-                      const SizedBox(height: AppSizes.md),
-                      InkWell(
-                        onTap: () {
-                          context.read<AiDashboardProvider>().generateInsight(
-                            dashboardProvider.dashboard!,
-                          );
-                        },
-                        borderRadius: AppRadius.r8,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSizes.md,
-                            vertical: AppSizes.xs,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryAccent.withOpacity(0.1),
-                            borderRadius: AppRadius.r8,
-                            border: Border.all(
-                              color: AppColors.primaryAccent.withOpacity(0.3),
+                        const SizedBox(width: AppSizes.xs),
+                        Expanded(
+                          child: Text(
+                            'AI Insight Unavailable',
+                            style: TextStyle(
+                              color: AppColors.orangeAccent,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.refresh_rounded,
-                                color: AppColors.primaryAccent,
-                                size: 14,
-                              ),
-                              SizedBox(width: AppSizes.xs),
-                              Text(
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSizes.xs),
+                    Text(
+                      aiProvider.error!.replaceFirst('Exception: ', ''),
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: AppSizes.md),
+                    InkWell(
+                      onTap: () {
+                        context.read<AiDashboardProvider>().generateInsight(
+                          dashboardProvider.dashboard!,
+                        );
+                      },
+                      borderRadius: AppRadius.r8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSizes.md,
+                          vertical: AppSizes.xs,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryAccent.withOpacity(0.1),
+                          borderRadius: AppRadius.r8,
+                          border: Border.all(
+                            color: AppColors.primaryAccent.withOpacity(0.3),
+                          ),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.refresh_rounded,
+                              color: AppColors.primaryAccent,
+                              size: 14,
+                            ),
+                            SizedBox(width: AppSizes.xs),
+                            Flexible(
+                              child: Text(
                                 'Try Again',
+                                overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: AppColors.primaryAccent,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
+                    ),
+                  ],
+                ),
+            ],
+          );
+
+          if (constraints.maxWidth < 200) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: ring,
                   ),
+                ),
+                const SizedBox(height: AppSizes.lg),
+                details,
               ],
-            ),
-          ),
-        ],
+            );
+          }
+
+          return Row(
+            children: [
+              ring,
+              const SizedBox(width: AppSizes.xxxl),
+              Expanded(child: details),
+            ],
+          );
+        },
       ),
     );
   }

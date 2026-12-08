@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_message_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_message_model.dart';
 
 
 class ChatBubble extends StatelessWidget {

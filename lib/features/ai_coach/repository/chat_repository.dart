@@ -1,11 +1,11 @@
 
 
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_message_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_request_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_response_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_session_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/services/chat_ai_services.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/services/chat_services.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_message_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_request_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_response_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_session_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/services/chat_ai_services.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/services/chat_services.dart';
 
 class ChatRepository {
   final ChatService _chatService;

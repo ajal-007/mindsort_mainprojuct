@@ -18,7 +18,7 @@ class Insight extends StatefulWidget {
   State<Insight> createState() => _InsightState();
 }
 
-class _InsightState extends State<Insight> with SingleTickerProviderStateMixin {
+class _InsightState extends State<Insight> {
 
 @override
 void initState() {

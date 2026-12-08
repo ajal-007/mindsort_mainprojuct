@@ -8,9 +8,6 @@ import '../repository/challenge_repository.dart';
 class ChallengeProvider extends ChangeNotifier {
   final ChallengeRepository _repository = ChallengeRepository();
 
-  List<Challenge> _todayChallenges = [];
-  List<Challenge> get todayChallenges => _todayChallenges;
-
   JourneyProgressModel? _journeyProgress;
   JourneyProgressModel? get journeyProgress => _journeyProgress;
   int _currentDay = 1;
@@ -35,28 +32,6 @@ class ChallengeProvider extends ChangeNotifier {
 
       _journeyProgress = await _repository.getJourneyProgress();
       _currentDay = _journeyProgress!.currentDay;
-    } catch (e) {
-      _error = e.toString();
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
-
-  Future<void> loadTodayChallenges({
-    required DashboardData dashboard,
-    String? difficulty,
-  }) async {
-    try {
-      _isLoading = true;
-      _error = null;
-      notifyListeners();
-
-      await _repository.checkAndUnlockNextDay();
-
-      _todayChallenges = await _repository.getTodayChallenges(
-        dashboard: dashboard,
-      );
     } catch (e) {
       _error = e.toString();
     } finally {
@@ -112,29 +87,6 @@ class ChallengeProvider extends ChangeNotifier {
     } catch (e) {
       _challengesForSelectedDay = originalState;
       _error = e.toString();
-      notifyListeners();
-    }
-  }
-
-  Future<void> advanceToNextDay({required DashboardData dashboard}) async {
-    try {
-      _isLoading = true;
-      _error = null;
-      notifyListeners();
-
-      final current = await _repository.getCurrentDay();
-      final nextDay = current + 1;
-
-      _currentDay = nextDay;
-
-      // Refresh today's challenges inside provider
-      _todayChallenges = await _repository.getTodayChallenges(
-        dashboard: dashboard,
-      );
-    } catch (e) {
-      _error = e.toString();
-    } finally {
-      _isLoading = false;
       notifyListeners();
     }
   }

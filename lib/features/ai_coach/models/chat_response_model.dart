@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_message_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_message_model.dart';
 
 @immutable
 class ChatResponseModel {

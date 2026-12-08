@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_message_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/widgets/chatBubble.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_message_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/widgets/chatBubble.dart';
 
 class ChatMessageList extends StatelessWidget {
   final List<ChatMessageModel> messages;

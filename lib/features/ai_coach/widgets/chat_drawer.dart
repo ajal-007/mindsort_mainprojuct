@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/provider/chat_provider.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/widgets/session_tile.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/provider/chat_provider.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/widgets/session_tile.dart';
 import 'package:provider/provider.dart';
 
 

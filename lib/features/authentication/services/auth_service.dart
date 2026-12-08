@@ -37,8 +37,10 @@ class AuthService {
   }
 
   Future<void> createProfile({required String username}) async {
-    final user = supabase.auth.currentUser!;
-
+    final user = supabase.auth.currentUser;
+    if (user == null) {
+      throw Exception("No authenticated user found");
+    }
     await supabase.from(AppApi.profilesTable).insert({
       AppKeys.profileId: user.id,
       AppKeys.profileEmail: user.email,

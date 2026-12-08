@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/screen/chat_screen.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/screen/chat_screen.dart';
 import 'core/constants/app_colors.dart';
 import 'core/constants/app_icons.dart';
 import 'core/constants/app_text.dart';

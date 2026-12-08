@@ -3,36 +3,6 @@ import '../constants/app_colors.dart';
 import '../constants/app_fonts.dart';
 
 class AppTextStyles {
-  // Splash & Welcome Screen
-  static const welcomeHeadline = TextStyle(
-    fontFamily: 'Space Grotesk',
-    fontSize: AppFontSizes.displayLarge,
-    fontWeight: AppFontWeights.bold,
-    height: 1.08,
-    color: AppColors.white,
-  );
-  
-  static final welcomeSub = TextStyle(
-    fontFamily: 'Inter',
-    fontSize: AppFontSizes.bodyLarge,
-    height: 1.55,
-    color: AppColors.white.withOpacity(0.6),
-  );
-  
-  static const welcomeBtnGetStarted = TextStyle(
-    fontFamily: 'Inter',
-    fontSize: AppFontSizes.button,
-    fontWeight: AppFontWeights.semiBold,
-    color: AppColors.white,
-  );
-  
-  static const welcomeBtnGoogle = TextStyle(
-    fontFamily: 'Inter',
-    fontSize: AppFontSizes.bodyLarge,
-    fontWeight: AppFontWeights.medium,
-    color: AppColors.white,
-  );
-
   // Login Screen
   static const loginWelcomeTitle = TextStyle(
     color: AppColors.white,
@@ -204,84 +174,11 @@ class AppTextStyles {
     height: 1.5,
   );
 
-  // Splash Screen
-  static const splashTitle = TextStyle(
-    fontSize: AppFontSizes.displayMedium,
-    fontWeight: AppFontWeights.bold,
-    color: AppColors.white,
-    letterSpacing: 3.5,
-    shadows: [
-      Shadow(
-        color: AppColors.welcomePurple,
-        blurRadius: 15,
-      ),
-    ],
-  );
-
-  static final splashTagline = TextStyle(
-    color: AppColors.white.withOpacity(0.7),
-    fontSize: AppFontSizes.body,
-    fontWeight: AppFontWeights.normal,
-    letterSpacing: 1.2,
-  );
-
-  static const splashLoading = TextStyle(
-    color: AppColors.white,
-    fontSize: AppFontSizes.bodyMedium,
-    fontWeight: AppFontWeights.medium,
-  );
-
   static const dialogTitle = TextStyle(
     color: AppColors.white,
     fontSize: AppFontSizes.titleLarge,
     fontWeight: AppFontWeights.bold,
     letterSpacing: -0.5,
-  );
-
-  // AI Coach Page
-  static const coachHeaderTitle = TextStyle(
-    color: AppColors.white,
-    fontSize: AppFontSizes.titleSmall,
-    fontWeight: AppFontWeights.bold,
-    letterSpacing: -0.2,
-  );
-
-  static final coachHeaderSub = TextStyle(
-    color: AppColors.greenAccent.withOpacity(0.85),
-    fontSize: AppFontSizes.captionLarge,
-    fontWeight: AppFontWeights.bold,
-  );
-
-  static const coachMessageText = TextStyle(
-    color: AppColors.white,
-    fontSize: AppFontSizes.bodyMedium,
-    height: 1.45,
-  );
-
-  static final coachMessageTimeCoach = TextStyle(
-    color: AppColors.white.withOpacity(0.3),
-    fontSize: AppFontSizes.captionMini,
-  );
-
-  static final coachMessageTimeUser = TextStyle(
-    color: AppColors.white.withOpacity(0.7),
-    fontSize: AppFontSizes.captionMini,
-  );
-
-  static const coachChipLabel = TextStyle(
-    color: AppColors.lightAccentGlow,
-    fontSize: AppFontSizes.bodySmall,
-    fontWeight: AppFontWeights.bold,
-  );
-
-  static const coachInputText = TextStyle(
-    color: AppColors.white,
-    fontSize: AppFontSizes.bodyMedium,
-  );
-
-  static final coachInputHint = TextStyle(
-    color: AppColors.white.withOpacity(0.3),
-    fontSize: AppFontSizes.bodyMedium,
   );
 
   // Insight Page
@@ -297,40 +194,10 @@ class AppTextStyles {
     fontSize: AppFontSizes.bodyMedium,
   );
 
-  static const insightSectionTitle = TextStyle(
-    color: AppColors.white,
-    fontSize: AppFontSizes.titleMedium,
-    fontWeight: AppFontWeights.bold,
-    letterSpacing: -0.2,
-  );
-
-  static const insightAdviceTitle = TextStyle(
-    color: AppColors.white,
-    fontSize: AppFontSizes.bodyMedium,
-    fontWeight: AppFontWeights.bold,
-  );
-
-  static final insightAdviceDesc = TextStyle(
-    color: AppColors.white.withOpacity(0.65),
-    fontSize: AppFontSizes.bodySmall,
-    height: 1.45,
-  );
-
-  static final insightMetricTitle = TextStyle(
-    color: AppColors.white.withOpacity(0.38),
-    fontSize: AppFontSizes.bodySmall,
-    fontWeight: AppFontWeights.bold,
-  );
-
   static const insightMetricValue = TextStyle(
     color: AppColors.white,
     fontSize: AppFontSizes.titleLarge,
     fontWeight: AppFontWeights.bold,
-  );
-
-  static final insightMetricSub = TextStyle(
-    color: AppColors.white.withOpacity(0.4),
-    fontSize: AppFontSizes.captionLarge,
   );
 
   static const insightClarityVal = TextStyle(
@@ -355,23 +222,6 @@ class AppTextStyles {
     color: AppColors.white.withOpacity(0.7),
     fontSize: AppFontSizes.bodySmall,
     height: 1.45,
-  );
-
-  static const insightFocusTitle = TextStyle(
-    color: AppColors.white,
-    fontSize: AppFontSizes.titleSmall,
-    fontWeight: AppFontWeights.bold,
-  );
-
-  static final insightFocusSub = TextStyle(
-    color: AppColors.white.withOpacity(0.38),
-    fontSize: AppFontSizes.captionLarge,
-  );
-
-  static const insightFocusPercent = TextStyle(
-    color: AppColors.secondaryAccent,
-    fontSize: AppFontSizes.captionLarge,
-    fontWeight: AppFontWeights.bold,
   );
 
   // Profile Page
@@ -413,12 +263,6 @@ class AppTextStyles {
   static final profileTileSub = TextStyle(
     color: AppColors.white.withOpacity(0.4),
     fontSize: AppFontSizes.captionLarge,
-  );
-
-  static const profileTileActive = TextStyle(
-    color: AppColors.greenAccent,
-    fontSize: AppFontSizes.captionLarge,
-    fontWeight: AppFontWeights.bold,
   );
 
   static const profileLogoutText = TextStyle(

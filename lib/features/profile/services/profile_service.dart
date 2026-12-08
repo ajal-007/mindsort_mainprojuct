@@ -12,7 +12,9 @@ class ProfileService {
         .from('profiles')
         .select()
         .eq('id', userId)
-        .single();
+        .maybeSingle();
+
+    if (response == null) return null;
 
     return ProfileModel.fromJson(response);
   }
@@ -36,13 +38,18 @@ class ProfileService {
     required String username,
     String? avatarUrl,
   }) async {
+    final Map<String, dynamic> updates = {
+      'username': username,
+      'updated_at': DateTime.now().toIso8601String(),
+    };
+
+    if (avatarUrl != null) {
+      updates['avatar_url'] = avatarUrl;
+    }
+
     await _supabase
         .from('profiles')
-        .update({
-          'username': username,
-          'avatar_url': avatarUrl,
-          'updated_at': DateTime.now().toIso8601String(),
-        })
+        .update(updates)
         .eq('id', userId);
   }
 
@@ -75,36 +82,40 @@ class ProfileService {
   Future<ProfileStatsModel> getProfileStats(
     String userId,
   ) async {
-    final assessmentResponse = await _supabase
+    final assessmentFuture = _supabase
         .from('assessment_results')
         .select('id')
         .eq('user_id', userId);
 
-    final assessmentCount = assessmentResponse.length;
-
-    final completedChallengesResponse = await _supabase
+    final completedChallengesFuture = _supabase
         .from('user_daily_challenges')
         .select('id')
         .eq('user_id', userId)
         .eq('completed', true);
 
+    final progressFuture = _supabase
+        .from('user_challenge_progress')
+        .select('current_streak')
+        .eq('user_id', userId)
+        .maybeSingle()
+        .then<Map<String, dynamic>?>((res) => res)
+        .catchError((_) => null);
+
+    final results = await Future.wait<Object?>([
+      assessmentFuture,
+      completedChallengesFuture,
+      progressFuture,
+    ]);
+
+    final assessmentResponse = results[0] as List;
+    final completedChallengesResponse = results[1] as List;
+    final progressResponse = results[2] as Map<String, dynamic>?;
+
+    final assessmentCount = assessmentResponse.length;
     final completedChallengesCount =
         completedChallengesResponse.length;
-
-    int currentStreak = 0;
-
-    try {
-      final progressResponse = await _supabase
-          .from('user_challenge_progress')
-          .select('current_streak')
-          .eq('user_id', userId)
-          .single();
-
-      currentStreak =
-          (progressResponse['current_streak'] as int?) ?? 0;
-    } catch (_) {
-      currentStreak = 0;
-    }
+    final currentStreak =
+        (progressResponse?['current_streak'] as int?) ?? 0;
 
     return ProfileStatsModel(
       currentStreak: currentStreak,

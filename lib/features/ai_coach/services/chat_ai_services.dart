@@ -1,5 +1,5 @@
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_request_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_response_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_request_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_response_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ChatAiService {

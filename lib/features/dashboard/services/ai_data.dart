@@ -90,6 +90,8 @@ class AiDashboardService {
       }
 
       throw Exception(message);
+    } on Exception {
+      rethrow;
     } catch (e) {
       throw Exception('An unexpected error occurred: $e');
     }

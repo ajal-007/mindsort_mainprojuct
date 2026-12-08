@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/provider/chat_provider.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/provider/chat_provider.dart';
 import 'package:mainsupabase_projuct/features/assessment/provider/assasment_provider.dart';
 import 'package:mainsupabase_projuct/features/dashboard/provider/ai_dashboard_provider.dart';
 import 'package:mainsupabase_projuct/progress/provider/progress_provider.dart';

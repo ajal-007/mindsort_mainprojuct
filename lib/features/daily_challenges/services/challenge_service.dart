@@ -113,24 +113,6 @@ class ChallengeService {
     }
   }
 
-  Future<List<Challenge>> fetchTodayChallenges() async {
-    final user = _supabase.auth.currentUser;
-    if (user == null) {
-      throw Exception('User not logged in.');
-    }
-
-    final currentDay = await getCurrentDay();
-
-    final response = await _supabase
-        .from('user_daily_challenges')
-        .select()
-        .eq('user_id', user.id)
-        .eq('challenge_day', currentDay)
-        .order('challenge_number');
-
-    return response.map<Challenge>((json) => Challenge.fromJson(json)).toList();
-  }
-
   Future<List<Challenge>> fetchChallengesForDay(int day) async {
     final user = _supabase.auth.currentUser;
     if (user == null) {
@@ -289,16 +271,25 @@ class ChallengeService {
         ? (progressResponse.first['current_streak'] ?? 0)
         : 0;
 
-    // Completed days: count DISTINCT challenge_day from user_daily_challenges where completed = true
-    final completedChallenges = await _supabase
+    // Completed days: count days where all challenges for that day are completed
+    final challengeRows = await _supabase
         .from('user_daily_challenges')
-        .select('challenge_day')
-        .eq('user_id', user.id)
-        .eq('completed', true);
+        .select('challenge_day, completed')
+        .eq('user_id', user.id);
 
-    final completedDays = completedChallenges
-        .map((e) => e['challenge_day'] as int)
-        .toSet()
+    final Map<int, List<bool>> challengesByDay = {};
+    for (final row in challengeRows) {
+      final day = row['challenge_day'] as int?;
+      if (day == null) continue;
+      final isCompleted = row['completed'] == true;
+      challengesByDay.putIfAbsent(day, () => []).add(isCompleted);
+    }
+
+    final completedDays = challengesByDay.values
+        .where(
+          (statuses) =>
+              statuses.isNotEmpty && statuses.every((completed) => completed),
+        )
         .length;
 
     return JourneyProgressModel(

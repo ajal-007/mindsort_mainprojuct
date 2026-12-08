@@ -4,7 +4,7 @@ import 'package:mainsupabase_projuct/features/assessment/models/assasment_catogo
 import 'package:mainsupabase_projuct/features/assessment/models/assasment_models.dart';
 import 'package:mainsupabase_projuct/features/assessment/models/assasment_result.dart';
 
-import '../models/mental_stage.dart';
+import 'models/mental_stage.dart';
 
 class AssessmentScoringService {
   AssessmentResult calculate({

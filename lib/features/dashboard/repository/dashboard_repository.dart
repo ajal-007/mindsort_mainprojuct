@@ -18,7 +18,11 @@ class DashboardRepository {
         .eq('user_id', user.id)
         .order('assessment_number', ascending: false)
         .limit(1)
-        .single();
+        .maybeSingle();
+
+    if (response == null) {
+      throw Exception('No assessment results found.');
+    }
 
     return DashboardData.fromJson(response);
   }

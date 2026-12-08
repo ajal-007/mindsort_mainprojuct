@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_message_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_request_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_session_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/repository/chat_repository.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_message_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_request_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_session_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/repository/chat_repository.dart';
 
 
 class ChatProvider extends ChangeNotifier {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_session_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_session_model.dart';
 
 class SessionTile extends StatelessWidget {
   final ChatSessionModel session;

@@ -1,4 +1,4 @@
-import '../models/challenge_difficulty.dart';
+import 'models/challenge_difficulty.dart';
 
 class ChallengeDifficultyService {
   static ChallengeDifficulty getDifficulty(int currentDay) {

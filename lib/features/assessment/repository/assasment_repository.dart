@@ -6,7 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class AssasmentRepository {
 final _supabase = Supabase.instance.client;
 
-Future<int> getNextAssessmentNumber(String userId) async {
+Future<int> _getNextAssessmentNumber(String userId) async {
   final response = await _supabase
       .from('assessment_results')
       .select('assessment_number')
@@ -23,12 +23,12 @@ Future<int> getNextAssessmentNumber(String userId) async {
   return lastAssessmentNumber + 1;
 }
 
-Future<String> saveAssessmentResult({
+Future<String> _saveAssessmentResult({
   required String userId,
   required AssessmentResult result,
 }) async {
   final assessmentNumber =
-      await getNextAssessmentNumber(userId);
+      await _getNextAssessmentNumber(userId);
 
   final response = await _supabase
       .from('assessment_results')
@@ -55,6 +55,8 @@ Future<void> _saveAnswers({
   required String userId,
   required Map<String, AssessmentAnswer> answers,
 }) async {
+  if (answers.isEmpty) return;
+
   final List<Map<String, dynamic>> rows = [];
 
   for (final answer in answers.values) {
@@ -71,7 +73,7 @@ Future<void> _saveAnswers({
       .insert(rows);
 }
 
-Future<void> updateProfile({
+Future<void> _updateProfile({
   required String userId,
   required AssessmentResult result,
 }) async {
@@ -96,7 +98,7 @@ Future<void> saveAssessment({
     throw Exception('User not logged in.');
   }
 
-  final assessmentResultId = await saveAssessmentResult(
+  final assessmentResultId = await _saveAssessmentResult(
     userId: user.id,
     result: result,
   );
@@ -107,7 +109,7 @@ Future<void> saveAssessment({
     answers: answers,
   );
 
-  await updateProfile(
+  await _updateProfile(
     userId: user.id,
     result: result,
   );

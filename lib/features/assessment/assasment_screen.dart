@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mainsupabase_projuct/features/assessment/repository/assasment_repository.dart';
 import 'package:mainsupabase_projuct/home_screen.dart';
 import 'package:mainsupabase_projuct/features/assessment/models/mental_stage.dart';
-import 'package:mainsupabase_projuct/features/assessment/service/assasment_scoring.dart';
+import 'package:mainsupabase_projuct/features/assessment/assasment_scoring.dart';
 import 'package:provider/provider.dart';
 import 'package:mainsupabase_projuct/features/dashboard/provider/dashboard_provider.dart';
 import 'package:mainsupabase_projuct/features/dashboard/provider/ai_dashboard_provider.dart';

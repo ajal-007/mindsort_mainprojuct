@@ -1,6 +1,6 @@
 
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_message_model.dart';
-import 'package:mainsupabase_projuct/features/ai_coach.dart/models/chat_session_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_message_model.dart';
+import 'package:mainsupabase_projuct/features/ai_coach/models/chat_session_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ChatService {
@@ -51,6 +51,23 @@ class ChatService {
   Future<List<ChatMessageModel>> getMessages(
     String sessionId,
   ) async {
+    final user = _supabase.auth.currentUser;
+
+    if (user == null) {
+      throw Exception('User not logged in.');
+    }
+
+    final session = await _supabase
+        .from('chat_sessions')
+        .select('id')
+        .eq('id', sessionId)
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+    if (session == null) {
+      throw Exception('Chat session not found or access denied.');
+    }
+
     final response = await _supabase
         .from('chat_messages')
         .select()
@@ -70,9 +87,16 @@ class ChatService {
   Future<void> deleteSession(
     String sessionId,
   ) async {
+    final user = _supabase.auth.currentUser;
+
+    if (user == null) {
+      throw Exception('User not logged in.');
+    }
+
     await _supabase
         .from('chat_sessions')
         .delete()
-        .eq('id', sessionId);
+        .eq('id', sessionId)
+        .eq('user_id', user.id);
   }
 }
